@@ -206,6 +206,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/sparqlClient-StandardConnection.html#method_getRequest"
         },                {
+            "fqsen": "\\sparqlClient\\StandardConnection\u003A\u003ADEFAULT_GUZZLE_OPTS",
+            "name": "DEFAULT_GUZZLE_OPTS",
+            "summary": "",
+            "url": "classes/sparqlClient-StandardConnection.html#constant_DEFAULT_GUZZLE_OPTS"
+        },                {
             "fqsen": "\\sparqlClient\\StandardConnection\u003A\u003A\u0024url",
             "name": "url",
             "summary": "",
