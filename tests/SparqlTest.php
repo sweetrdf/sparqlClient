@@ -75,7 +75,7 @@ class SparqlTest extends \PHPUnit\Framework\TestCase {
         $query = 'wrongQuery';
         try {
             $c->query($query);
-            $this->assertTrue(false);
+            $this->fail();
         } catch (SparqlException $ex) {
             $this->assertStringStartsWith('Query execution failed with HTTP', $ex->getMessage());
         }
