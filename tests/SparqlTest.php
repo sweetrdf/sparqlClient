@@ -26,7 +26,6 @@
 
 namespace sparqlClient;
 
-use PDO;
 use quickRdf\DataFactory as DF;
 use rdfInterface\TermInterface;
 
@@ -37,6 +36,8 @@ use rdfInterface\TermInterface;
  */
 class SparqlTest extends \PHPUnit\Framework\TestCase {
 
+    const GUZZLE_OPTS = ['headers' => ['User-Agent' => 'zozlak/sparql-client']];
+    
     public function testSelect(): void {
         $c     = new StandardConnection('https://query.wikidata.org/sparql', new DF());
         $query = 'select ?a ?b ?c where {?a ?b ?c} limit 10';

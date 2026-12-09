@@ -41,6 +41,8 @@ use GuzzleHttp\Psr7\Utils;
  */
 class StandardConnection implements SimpleConnectionInterface {
 
+    const DEFAULT_GUZZLE_OPTS = ['headers' => ['User-Agent' => 'zozlak/sparql-client']];
+
     private string $url;
     private Connection $connection;
     private RequestFactoryInterface $requestFactory;
@@ -48,7 +50,7 @@ class StandardConnection implements SimpleConnectionInterface {
     public function __construct(string $url, DataFactory $dataFactory,
                                 ClientInterface $client = null,
                                 RequestFactoryInterface $requestFactory = null) {
-        $client               ??= new \GuzzleHttp\Client();
+        $client               ??= new \GuzzleHttp\Client(self::DEFAULT_GUZZLE_OPTS);
         $requestFactory       ??= new \Http\Factory\Guzzle\RequestFactory();
         $this->connection     = new Connection($client, $dataFactory);
         $this->url            = $url;

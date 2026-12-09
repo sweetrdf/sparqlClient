@@ -27,7 +27,6 @@
 namespace sparqlClient;
 
 use PDO;
-use Psr\Http\Message\MessageInterface;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
@@ -45,7 +44,7 @@ class StatementTest extends \PHPUnit\Framework\TestCase {
 
     private function testWikidata(string $format): void {
         $df     = new DataFactory();
-        $client = new Client();
+        $client = new Client(StandardConnection::DEFAULT_GUZZLE_OPTS);
         $query  = rawurlencode('select * where {?a ?b ?c} limit 5');
         $url    = 'https://query.wikidata.org/sparql?query=' . $query;
 
@@ -126,7 +125,7 @@ class StatementTest extends \PHPUnit\Framework\TestCase {
 
     public function testAsk(): void {
         $df     = new DataFactory();
-        $client = new Client();
+        $client = new Client(StandardConnection::DEFAULT_GUZZLE_OPTS);
 
         $query   = rawurlencode('ask {?a ?b ?c}');
         $url     = 'https://query.wikidata.org/sparql?query=' . $query;
@@ -306,7 +305,7 @@ class StatementTest extends \PHPUnit\Framework\TestCase {
         $df       = new DataFactory();
         $c        = new StandardConnection('https://query.wikidata.org/sparql', $df);
         $query    = rawurlencode('select ?a ?b ?c where {?a ?b ?c} limit 10');
-        $client   = new Client();
+        $client   = new Client(StandardConnection::DEFAULT_GUZZLE_OPTS);
         $request  = new Request('GET', 'https://query.wikidata.org/sparql?query=' . $query);
         $response = $client->sendRequest($request);
         $body     = $response->getBody();
